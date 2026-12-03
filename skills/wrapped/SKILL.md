@@ -133,7 +133,8 @@ points, funny or telling prompts. Then write `~/wrapped/<label>/story.json`:
   be earned by the data ("The Conductor", "The Night Shift", "The
   Perfectionist"), not generic.
 - `stats.json` notes (for example, Claude Code's 30-day transcript cleanup)
-  already show on the last slide. Don't repeat them in the story.
+  are for you, not the page. Don't put them in the story; mention them in
+  your reply instead (step 7).
 
 ## 5. Render
 

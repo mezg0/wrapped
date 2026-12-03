@@ -779,7 +779,6 @@ function render() {
       <hr class="rule r">
       <div class="summary r">${items.map(([k, v]) => `<div><span class="k muted">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
       <div class="stack r">
-        ${S.notes.length ? `<p class="small muted measure">${S.notes.map(esc).join(" ")}</p>` : ""}
         <p class="small muted">Made from local ${list(tools)} history ${esc(hostLine)}, ${date(S.generated_at, { day: "numeric", month: "long", year: "numeric" })}.</p>
       </div>
       <p class="r"><button type="button" class="pill" id="again">Watch again</button></p>
