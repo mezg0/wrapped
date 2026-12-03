@@ -710,7 +710,6 @@ function render() {
     const [tv, tw] = compact(T.tokens_total);
     const tk = T.tokens || {};
     const series = T.tokens_total / HP_SERIES_TOKENS;
-    const cacheShare = (tk.cache_read || 0) / T.tokens_total;
     const outSeries = (tk.output || 0) / HP_SERIES_TOKENS;
     const round = (x) => (x >= 1000 ? Math.round(x / 100) * 100 : x >= 100 ? Math.round(x / 10) * 10 : Math.round(x));
     const equiv = series >= 2
@@ -720,7 +719,7 @@ function render() {
       ${giant(`${num(tv)}${tw}`, `${tv}${tw}`)}
       <p class="lede r">tokens went through your agents.</p>
       <p class="cap r measure" style="margin-top:28px">${equiv}</p>
-      ${cacheShare > 0.5 || outSeries >= 1 ? `<p class="r muted measure">${cacheShare > 0.5 ? `${pct(cacheShare)} were cache reads: the agents re-reading context they’d already seen.` : ""}${outSeries >= 1 ? ` They wrote ${compact(tk.output).join("")} tokens themselves, about ${n(round(outSeries))} Harry Potter series’ worth.` : ""}</p>` : ""}
+      ${outSeries >= 1 ? `<p class="r muted measure">They wrote ${compact(tk.output).join("")} tokens themselves, about ${n(round(outSeries))} Harry Potter series’ worth.</p>` : ""}
       ${cap(C.tokens)}
     </div>`, "tokens", "Tokens", BG.shelf());
   }
